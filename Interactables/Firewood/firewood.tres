@@ -1,7 +1,0 @@
-[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://bynssv2t4qwgy"]
-
-[ext_resource type="Texture2D" uid="uid://kivkecqlfvew" path="res://Interactables/Firewood/Wood_21-128x128.png" id="1_ljhq5"]
-
-[resource]
-albedo_texture = ExtResource("1_ljhq5")
-texture_filter = 0

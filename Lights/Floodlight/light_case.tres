@@ -1,9 +1,0 @@
-[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://xhy1v6jnff4q"]
-
-[ext_resource type="Texture2D" uid="uid://dywgwsiq32kj0" path="res://Lights/Floodlight/black_plastic.png" id="1_sijf3"]
-
-[resource]
-albedo_texture = ExtResource("1_sijf3")
-uv1_scale = Vector3(0.025, 0.025, 0.025)
-uv1_triplanar = true
-texture_filter = 0

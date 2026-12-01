@@ -1,9 +1,0 @@
-[gd_scene load_steps=2 format=3 uid="uid://dk155elvp8q8o"]
-
-[ext_resource type="Texture2D" uid="uid://dvyrpoc682wlm" path="res://Items/Marker/x_mark.png" id="1_gf8dx"]
-
-[node name="XMark" type="Decal"]
-texture_albedo = ExtResource("1_gf8dx")
-modulate = Color(1, 1, 0, 1)
-upper_fade = 3.30048e-05
-lower_fade = 0.000828639

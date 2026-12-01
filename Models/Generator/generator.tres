@@ -1,7 +1,0 @@
-[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://d2x26q6sstxeu"]
-
-[ext_resource type="Texture2D" uid="uid://cqh2hlds0a8i1" path="res://Models/Generator/Generator-Texture.png" id="1_h43jl"]
-
-[resource]
-albedo_texture = ExtResource("1_h43jl")
-texture_filter = 0
