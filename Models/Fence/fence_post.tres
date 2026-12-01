@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://b35x83k67wodw"]
+
+[ext_resource type="Texture2D" uid="uid://53vs7joub6mw" path="res://Models/Fence/Chainlink-Fence.png" id="1_grvey"]
+
+[resource]
+albedo_texture = ExtResource("1_grvey")
+uv1_scale = Vector3(0.25, 0.25, 0.25)
+texture_filter = 0

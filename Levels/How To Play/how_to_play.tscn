@@ -1,0 +1,138 @@
+[gd_scene load_steps=18 format=3 uid="uid://tcen5das0m63"]
+
+[ext_resource type="FontFile" uid="uid://bndtf4dv4y46o" path="res://Levels/Main Menu/times.ttf" id="1_2mb4r"]
+[ext_resource type="Texture2D" uid="uid://d3ekodd5lxhqf" path="res://Levels/How To Play/jeremy.png" id="1_p4qpv"]
+[ext_resource type="AudioStream" uid="uid://pcdhjie2i8rc" path="res://Levels/How To Play/elevator_music.mp3" id="2_r5euj"]
+
+[sub_resource type="Gradient" id="Gradient_xt88d"]
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_2mb4r"]
+gradient = SubResource("Gradient_xt88d")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2mb4r"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_r5euj"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_p4qpv"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tdymv"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bicca"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_62rhk"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xriro"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ay5ci"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_esg15"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gjmm4"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_62cg7"]
+
+[sub_resource type="GDScript" id="GDScript_jekc8"]
+script/source = "extends Button
+
+
+
+func _on_pressed():
+	get_tree().change_scene_to_file(\"res://Levels/Main Menu/Main Menu.tscn\")
+"
+
+[node name="HowToPlay" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture1D_2mb4r")
+
+[node name="TextureRect2" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 168.0
+offset_top = 446.0
+offset_right = 401.0
+offset_bottom = 657.0
+rotation = 1.2396
+texture = ExtResource("1_p4qpv")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="title" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("1_2mb4r")
+theme_override_font_sizes/font_size = 66
+text = "How To Play: Unhelpful Edition"
+horizontal_alignment = 1
+
+[node name="Back Button" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 18.0
+offset_top = -236.0
+offset_right = 193.0
+offset_bottom = -169.0
+grow_vertical = 2
+theme_override_colors/font_hover_color = Color(1, 0, 0.254902, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_2mb4r")
+theme_override_font_sizes/font_size = 60
+theme_override_styles/focus = SubResource("StyleBoxEmpty_2mb4r")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_r5euj")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_p4qpv")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_tdymv")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_bicca")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_62rhk")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_xriro")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_ay5ci")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_esg15")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_gjmm4")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_62cg7")
+text = "Back
+"
+script = SubResource("GDScript_jekc8")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 205.0
+offset_top = 111.0
+offset_right = 1034.0
+offset_bottom = 257.0
+theme_override_fonts/font = ExtResource("1_2mb4r")
+theme_override_font_sizes/font_size = 19
+text = "Your job is to locate and mark 5 diseased (orange) trees, and then leave via the door you entered through.
+You have 3 tools at your disposal which can be swapped between by scrolling: the empty hands, flashlight, and marker.
+
+Empty hands are used to interact with things (left click) - firewood, doors, handles and buttons. When carrying something in them, you can press right click to throw it a short distance.
+
+The flashlight has limited battery power and can be turned on and off with left click. It can be used to freeze the monster.
+
+The marker is used to mark trees, simply go up to a tree and left click on it while holding the marker to mark/unmark it.
+
+The area is illuminated by floodlights, but the generator is low on fuel. You can gather more wood and place it in the chute near the entrance to refuel the generator for a short while. If it jams, press the yellow button next to it, but beware - it may attract unwanted attention. You will be able to tell if the generator is low on fuel thanks to the helpfully annoying buzzing sound that will play shortly before the power cuts out
+
+There is (allegedly) a monster in the forest with you. It can only move shadows, and if it gets stuck in a light it will be frozen until the light turns off. For legal reasons we have to recommend you don't get caught by it."
+autowrap_mode = 3
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_r5euj")
+autoplay = true
+
+[connection signal="pressed" from="Back Button" to="Back Button" method="_on_pressed"]

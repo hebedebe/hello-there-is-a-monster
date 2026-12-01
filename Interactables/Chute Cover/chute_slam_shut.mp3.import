@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://djohfmuh14cam"
+path="res://.godot/imported/chute_slam_shut.mp3-ea0cfc1916f7f190c14090df8afeddcd.mp3str"
+
+[deps]
+
+source_file="res://Interactables/Chute Cover/chute_slam_shut.mp3"
+dest_files=["res://.godot/imported/chute_slam_shut.mp3-ea0cfc1916f7f190c14090df8afeddcd.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

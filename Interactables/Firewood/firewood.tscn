@@ -1,0 +1,28 @@
+[gd_scene load_steps=6 format=3 uid="uid://c0sgx3glkt150"]
+
+[ext_resource type="Script" uid="uid://d0n3mmiky271r" path="res://Interactables/Firewood/firewood.gd" id="1_yvbfo"]
+[ext_resource type="Script" uid="uid://bhs6cxysjet21" path="res://Interact/interactable.gd" id="2_bitxb"]
+[ext_resource type="PackedScene" uid="uid://ewkqu4vxi5cw" path="res://Interactables/Firewood/firewood.blend" id="3_bitxb"]
+[ext_resource type="AudioStream" uid="uid://da1atfoelms3t" path="res://Interactables/Firewood/wood_grab.mp3" id="4_gf2nc"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5avrw"]
+size = Vector3(0.475623, 0.6, 0.454626)
+
+[node name="Firewood" type="Node3D"]
+script = ExtResource("1_yvbfo")
+
+[node name="RigidBody3D" type="RigidBody3D" parent="."]
+script = ExtResource("2_bitxb")
+prompt_message = "Pick up firewood"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0.000347897, -0.00102844, 0.00102844)
+shape = SubResource("BoxShape3D_5avrw")
+
+[node name="firewood" parent="RigidBody3D" instance=ExtResource("3_bitxb")]
+transform = Transform3D(0.235, 0, 0, 0, -1.02722e-08, -0.235, 0, 0.235, -1.02722e-08, 0, 0.00102844, 0.00102844)
+
+[node name="Grab" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_gf2nc")
+
+[connection signal="interacted" from="RigidBody3D" to="." method="_on_rigid_body_3d_interacted"]

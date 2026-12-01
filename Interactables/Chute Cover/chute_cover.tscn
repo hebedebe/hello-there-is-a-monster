@@ -1,0 +1,65 @@
+[gd_scene load_steps=11 format=3 uid="uid://tkfnv0l6q02b"]
+
+[ext_resource type="Script" uid="uid://j0buxeu108dt" path="res://Interactables/Chute Cover/chute_cover.gd" id="1_1sy7r"]
+[ext_resource type="Script" uid="uid://bhs6cxysjet21" path="res://Interact/interactable.gd" id="1_ijg58"]
+[ext_resource type="Material" uid="uid://cqpmsfyagtm3i" path="res://Interactables/Chute Cover/vent_cover.tres" id="2_nvq8p"]
+[ext_resource type="AudioStream" uid="uid://bwrxupvild7hm" path="res://Interactables/Chute Cover/grab.mp3" id="4_g4o8u"]
+[ext_resource type="AudioStream" uid="uid://djohfmuh14cam" path="res://Interactables/Chute Cover/chute_slam_shut.mp3" id="5_pxljh"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1sy7r"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nvq8p"]
+size = Vector3(2, 2, 0.0717773)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1sy7r"]
+albedo_color = Color(0.215902, 0.215902, 0.215902, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tg2cb"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ijg58"]
+size = Vector3(1.62473, 1.59262, 0.0656126)
+
+[node name="ChuteCover" type="Node3D"]
+
+[node name="ChuteCover" type="StaticBody3D" parent="."]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+script = ExtResource("1_1sy7r")
+max_lift_pos = Vector3(0, -0.75, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ChuteCover"]
+transform = Transform3D(2, 0, 0, 0, -2.4874e-09, -2, 0, 0.0569052, -8.74228e-08, 0, 0, 0)
+material_override = ExtResource("2_nvq8p")
+mesh = SubResource("BoxMesh_1sy7r")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ChuteCover"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.0246582)
+shape = SubResource("BoxShape3D_nvq8p")
+
+[node name="Handle" type="StaticBody3D" parent="ChuteCover"]
+script = ExtResource("1_ijg58")
+prompt_message = "Pull"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ChuteCover/Handle"]
+transform = Transform3D(1, 0, 0, 0, 0.140238, 0, 0, 0, 0.127464, 0, 0.692681, 0.0349956)
+material_override = SubResource("StandardMaterial3D_1sy7r")
+mesh = SubResource("BoxMesh_tg2cb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ChuteCover/Handle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00849975, 0.157812, 0.00387588)
+shape = SubResource("BoxShape3D_ijg58")
+
+[node name="Grab" type="AudioStreamPlayer3D" parent="ChuteCover/Handle"]
+stream = ExtResource("4_g4o8u")
+
+[node name="SlamShut" type="AudioStreamPlayer3D" parent="ChuteCover/Handle"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0.878643, 0)
+stream = ExtResource("5_pxljh")
+volume_db = -16.101
+
+[node name="Creak" type="AudioStreamPlayer3D" parent="ChuteCover/Handle"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0.878643, 0)
+stream = ExtResource("5_pxljh")
+volume_db = -16.101
+
+[connection signal="interacted" from="ChuteCover/Handle" to="ChuteCover" method="_on_handle_interacted"]
+[connection signal="interacted" from="ChuteCover/Handle" to="ChuteCover/Handle" method="_on_interacted"]

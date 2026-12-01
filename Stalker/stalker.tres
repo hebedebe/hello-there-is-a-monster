@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://b5jh8fmnn10c7"]
+
+[ext_resource type="Texture2D" uid="uid://dopwahuj7yfi6" path="res://Stalker/W2.png" id="1_yyfjs"]
+
+[resource]
+albedo_texture = ExtResource("1_yyfjs")
+texture_filter = 0

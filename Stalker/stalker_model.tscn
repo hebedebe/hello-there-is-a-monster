@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3 uid="uid://dpcvumkq2l3hp"]
+
+[ext_resource type="PackedScene" uid="uid://bx2xbcy6dfruq" path="res://Stalker/fbx/stalker_2.fbx" id="1_ocsyf"]
+[ext_resource type="Material" uid="uid://b5jh8fmnn10c7" path="res://Stalker/stalker.tres" id="2_07wo5"]
+[ext_resource type="Material" uid="uid://chstnfwprktms" path="res://Stalker/stalker_eyes.tres" id="3_m4q25"]
+
+[node name="stalker_2" instance=ExtResource("1_ocsyf")]
+
+[node name="W2_001" parent="Skeleton3D" index="0"]
+surface_material_override/0 = ExtResource("2_07wo5")
+
+[node name="Sphere" parent="Skeleton3D" index="1"]
+surface_material_override/0 = ExtResource("3_m4q25")
+
+[node name="Sphere_001" parent="Skeleton3D" index="2"]
+surface_material_override/0 = ExtResource("3_m4q25")

@@ -1,0 +1,264 @@
+[gd_scene load_steps=31 format=3 uid="uid://d4dt6fauw1xkb"]
+
+[ext_resource type="FontFile" uid="uid://cp2xajhist7on" path="res://Fonts/devilcandle.otf" id="1_xrfrl"]
+[ext_resource type="FontFile" uid="uid://bndtf4dv4y46o" path="res://Levels/Main Menu/times.ttf" id="2_82a5f"]
+[ext_resource type="PackedScene" uid="uid://dpcvumkq2l3hp" path="res://Stalker/stalker_model.tscn" id="2_jfqp4"]
+[ext_resource type="Animation" uid="uid://dq2cwj3ue3ph7" path="res://Levels/Game Over/fade_in_gameover.res" id="3_8vymd"]
+[ext_resource type="AudioStream" uid="uid://bcrdvq4ae5dht" path="res://Levels/Game Over/hey!.mp3" id="5_3vy4d"]
+[ext_resource type="Animation" uid="uid://dy0q58ur1ba7d" path="res://Stalker/idle.res" id="5_8vymd"]
+[ext_resource type="Texture2D" uid="uid://bsjgmil0g1jgk" path="res://Levels/Main Menu/trees.webp" id="6_8fyok"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8vymd"]
+sky_top_color = Color(0, 0, 0, 1)
+sky_horizon_color = Color(0, 0, 0, 1)
+ground_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+use_debanding = false
+
+[sub_resource type="Sky" id="Sky_ify8f"]
+sky_material = SubResource("ProceduralSkyMaterial_8vymd")
+
+[sub_resource type="Environment" id="Environment_8fyok"]
+background_mode = 2
+sky = SubResource("Sky_ify8f")
+ambient_light_source = 2
+ambient_light_color = Color(0.436344, 0.550667, 1, 1)
+ambient_light_sky_contribution = 0.0
+ambient_light_energy = 0.03
+reflected_light_source = 1
+tonemap_mode = 2
+glow_enabled = true
+glow_normalized = true
+glow_bloom = 1.0
+fog_mode = 1
+fog_density = 1.0
+fog_depth_begin = 5.0
+fog_depth_end = 15.0
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.1226
+volumetric_fog_albedo = Color(0, 0, 0.145098, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3vy4d"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+albedo_texture = ExtResource("6_8fyok")
+texture_filter = 0
+
+[sub_resource type="QuadMesh" id="QuadMesh_h6g5m"]
+size = Vector2(7.36, 7.36)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8fyok"]
+_data = {
+&"fade_in_gameover": ExtResource("3_8vymd")
+}
+
+[sub_resource type="GDScript" id="GDScript_jfqp4"]
+script/source = "extends AnimationPlayer
+
+
+func _ready():
+	play(\"gameover/fade_in_gameover\")
+"
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8vymd"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8fyok"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3vy4d"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_h6g5m"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1smdh"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_433wg"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_a6115"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wwihg"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_icf7m"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tjuxl"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mpdnu"]
+
+[sub_resource type="GDScript" id="GDScript_rryul"]
+script/source = "extends Button
+
+
+func _on_pressed():
+	get_tree().change_scene_to_file(\"res://Levels/Main Menu/Main Menu.tscn\")
+	Engine.time_scale = 1
+"
+
+[sub_resource type="GDScript" id="GDScript_8fyok"]
+script/source = "extends Button
+
+func _on_pressed():
+	$AudioStreamPlayer.play()
+"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8fyok"]
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3vy4d"]
+_data = {
+&"idle": ExtResource("5_8vymd")
+}
+
+[sub_resource type="GDScript" id="GDScript_8vymd"]
+script/source = "extends AnimationPlayer
+
+func _ready():
+	play(\"uhh/idle\")
+"
+
+[node name="GameOver" type="Node3D"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_8fyok")
+
+[node name="Trees" type="Node3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(0.996053, 3.96593e-08, 0.0887551, -4.37114e-08, 1, 4.37114e-08, -0.0887551, -4.74185e-08, 0.996053, -0.371, 1.033, -3.129)
+material_override = SubResource("StandardMaterial3D_3vy4d")
+mesh = SubResource("QuadMesh_h6g5m")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.92128, 4.76837e-07, -4.54771)
+material_override = SubResource("StandardMaterial3D_3vy4d")
+mesh = SubResource("QuadMesh_h6g5m")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.01591, 4.76837e-07, -6.65521)
+material_override = SubResource("StandardMaterial3D_3vy4d")
+mesh = SubResource("QuadMesh_h6g5m")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.746, 0.03, -4.755)
+material_override = SubResource("StandardMaterial3D_3vy4d")
+mesh = SubResource("QuadMesh_h6g5m")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.084, 0.03, -4.755)
+material_override = SubResource("StandardMaterial3D_3vy4d")
+mesh = SubResource("QuadMesh_h6g5m")
+skeleton = NodePath("../..")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Control"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 51.0
+offset_top = -34.0
+offset_right = 56.0
+offset_bottom = 52.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.501961, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_xrfrl")
+theme_override_font_sizes/font_size = 91
+text = "GAME OVER"
+
+[node name="FadeIn" type="ColorRect" parent="Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Control/FadeIn"]
+reset_on_save = false
+libraries = {
+&"gameover": SubResource("AnimationLibrary_8fyok")
+}
+script = SubResource("GDScript_jfqp4")
+
+[node name="Main Menu" type="Button" parent="Control"]
+offset_left = 53.0
+offset_top = 440.0
+offset_right = 561.0
+offset_bottom = 507.0
+theme_override_colors/font_hover_color = Color(1, 0, 0.254902, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_82a5f")
+theme_override_font_sizes/font_size = 60
+theme_override_styles/focus = SubResource("StyleBoxEmpty_8vymd")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_8fyok")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_3vy4d")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_h6g5m")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_1smdh")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_433wg")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_a6115")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_wwihg")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_icf7m")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_tjuxl")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_mpdnu")
+text = "Return to main menu"
+script = SubResource("GDScript_rryul")
+
+[node name="Hey Man!" type="Button" parent="Control"]
+offset_left = 822.0
+offset_top = 139.0
+offset_right = 997.0
+offset_bottom = 345.0
+theme_override_colors/font_hover_color = Color(1, 0, 0.254902, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_82a5f")
+theme_override_font_sizes/font_size = 60
+theme_override_styles/focus = SubResource("StyleBoxEmpty_8vymd")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_8fyok")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_3vy4d")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_h6g5m")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_1smdh")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_433wg")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_a6115")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_wwihg")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_icf7m")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_tjuxl")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_mpdnu")
+script = SubResource("GDScript_8fyok")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Control/Hey Man!"]
+stream = ExtResource("5_3vy4d")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Camera3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.118744, -3.2252, -7.33179)
+size = Vector3(54.561, 1, 65.394)
+material = SubResource("StandardMaterial3D_8fyok")
+
+[node name="stalker" parent="." instance=ExtResource("2_jfqp4")]
+transform = Transform3D(33.2781, -0.968078, -22.1726, 0, 39.9619, -1.74477, 22.1938, 1.45157, 33.2465, 0.79, -2.43, -1.102)
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="stalker"]
+libraries = {
+&"uhh": SubResource("AnimationLibrary_3vy4d")
+}
+script = SubResource("GDScript_8vymd")
+
+[connection signal="pressed" from="Control/Main Menu" to="Control/Main Menu" method="_on_pressed"]
+[connection signal="pressed" from="Control/Hey Man!" to="Control/Hey Man!" method="_on_pressed"]

@@ -1,0 +1,195 @@
+[gd_scene load_steps=22 format=3 uid="uid://b3x5b1osixvdk"]
+
+[ext_resource type="Script" uid="uid://bckkt4g82qpdf" path="res://Player/player_controller.gd" id="1_4ntmi"]
+[ext_resource type="AudioStream" uid="uid://cybgou62nrfen" path="res://Player/walk_dirt.mp3" id="2_5htga"]
+[ext_resource type="PackedScene" uid="uid://dfypiy0ud1c78" path="res://Interact/interact_ray.tscn" id="2_btcbx"]
+[ext_resource type="PackedScene" uid="uid://d5wimlq5ujov" path="res://Items/Flashlight/flashlight.tscn" id="3_btcbx"]
+[ext_resource type="Script" uid="uid://y42k3xquxeoj" path="res://Player/player_inventory.gd" id="3_gwnis"]
+[ext_resource type="FontFile" uid="uid://cp2xajhist7on" path="res://Fonts/devilcandle.otf" id="3_p5o4e"]
+[ext_resource type="AudioStream" uid="uid://n7ya0mj6ug6t" path="res://Player/swap_item.mp3" id="5_apopc"]
+[ext_resource type="PackedScene" uid="uid://de6odguvt6t7j" path="res://Items/Marker/marker.tscn" id="5_fhl08"]
+[ext_resource type="PackedScene" uid="uid://dsiidl14s1iye" path="res://Items/Empty Hands/empty_hands.tscn" id="5_k53q1"]
+[ext_resource type="Texture2D" uid="uid://borfa1otixije" path="res://Items/Empty Hands/hand_outreached.png" id="7_00tjw"]
+[ext_resource type="Texture2D" uid="uid://bcw4iv5klsj8y" path="res://Items/Empty Hands/hand_grab.png" id="8_x3vf3"]
+[ext_resource type="Texture2D" uid="uid://b47k6lr3ajhpg" path="res://Items/Empty Hands/hand_neutral.png" id="9_apopc"]
+[ext_resource type="Texture2D" uid="uid://co4swhxnrq0xu" path="res://Items/Empty Hands/firewood.webp" id="10_x3vf3"]
+[ext_resource type="FontFile" uid="uid://bndtf4dv4y46o" path="res://Levels/Main Menu/times.ttf" id="14_dkpta"]
+[ext_resource type="Animation" uid="uid://dawsu4l1uga2w" path="res://Player/fade_in.res" id="14_gu6f8"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ve7bo"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ve7bo"]
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_qbsmt"]
+dof_blur_near_distance = 1.2
+
+[sub_resource type="Animation" id="Animation_p5o4e"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gu6f8"]
+_data = {
+&"FadeIn": ExtResource("14_gu6f8"),
+&"RESET": SubResource("Animation_p5o4e")
+}
+
+[sub_resource type="GDScript" id="GDScript_5htga"]
+script/source = "extends AnimationPlayer
+
+
+func _ready():
+	play(\"FadeIn\")
+"
+
+[node name="Player" type="CharacterBody3D" groups=["player"]]
+script = ExtResource("1_4ntmi")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_ve7bo")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_ve7bo")
+debug_color = Color(0, 0.6, 0.701961, 1)
+
+[node name="Neck" type="Node3D" parent="."]
+
+[node name="Head" type="Node3D" parent="Neck"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+
+[node name="Footsteps" type="AudioStreamPlayer3D" parent="Neck/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8, 0)
+stream = ExtResource("2_5htga")
+playback_type = 1
+
+[node name="Camera3D" type="Camera3D" parent="Neck/Head"]
+attributes = SubResource("CameraAttributesPractical_qbsmt")
+current = true
+fov = 70.0
+
+[node name="Flashlight" parent="Neck/Head/Camera3D" instance=ExtResource("3_btcbx")]
+
+[node name="InteractRay" parent="Neck/Head" instance=ExtResource("2_btcbx")]
+
+[node name="Items" type="Node3D" parent="Neck/Head"]
+script = ExtResource("3_gwnis")
+inventory = [NodePath("Empty Hands"), NodePath("../Camera3D/Flashlight"), NodePath("Tree Marker")]
+
+[node name="SwapItem" type="AudioStreamPlayer3D" parent="Neck/Head/Items"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8, 0)
+stream = ExtResource("5_apopc")
+
+[node name="Empty Hands" parent="Neck/Head/Items" instance=ExtResource("5_k53q1")]
+hand_reach = ExtResource("7_00tjw")
+hand_grab = ExtResource("8_x3vf3")
+texture = ExtResource("9_apopc")
+
+[node name="Tree Marker" parent="Neck/Head/Items" instance=ExtResource("5_fhl08")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8, 0)
+item_name = "Marker"
+
+[node name="UI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Wood" type="Control" parent="UI"]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 0.998
+offset_bottom = 1.29596
+
+[node name="Image" type="TextureRect" parent="UI/Wood"]
+modulate = Color(0.340339, 0.340339, 0.340339, 1)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -250.0
+offset_top = -278.0
+offset_right = 241.0
+offset_bottom = 124.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("10_x3vf3")
+expand_mode = 2
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="UI/Wood"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -35.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_p5o4e")
+theme_override_font_sizes/font_size = 36
+text = "Right click to drop"
+horizontal_alignment = 1
+
+[node name="EquippedObject" type="TextureRect" parent="UI"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -166.0
+offset_top = -166.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="HeldItem" type="Label" parent="UI"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -178.0
+offset_top = -46.0
+offset_bottom = 47.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("14_dkpta")
+theme_override_font_sizes/font_size = 30
+text = "Empty hands
+Flashlight
+Marker"
+horizontal_alignment = 2
+
+[node name="FadeIn" type="ColorRect" parent="UI"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="UI/FadeIn"]
+reset_on_save = false
+libraries = {
+&"": SubResource("AnimationLibrary_gu6f8")
+}
+script = SubResource("GDScript_5htga")
