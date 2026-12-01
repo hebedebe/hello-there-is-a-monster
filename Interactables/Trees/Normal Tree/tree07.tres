@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://bh4vkpwppvnlf"]
+
+[ext_resource type="Texture2D" uid="uid://cq6otwes25tq0" path="res://Interactables/Trees/Normal Tree/tree07_summer.png" id="1_8hqle"]
+
+[resource]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+albedo_texture = ExtResource("1_8hqle")
+texture_filter = 0

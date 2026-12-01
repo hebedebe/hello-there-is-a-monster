@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://bsxdsnh5klacf"]
+
+[ext_resource type="Texture2D" uid="uid://crxd1om24d8la" path="res://Models/Shed/Shed Frame Texture.png" id="1_kweiu"]
+
+[resource]
+albedo_texture = ExtResource("1_kweiu")
+texture_filter = 0

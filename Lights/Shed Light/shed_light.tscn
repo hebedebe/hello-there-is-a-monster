@@ -1,0 +1,44 @@
+[gd_scene load_steps=6 format=3 uid="uid://c0nl2mcg08qry"]
+
+[ext_resource type="PackedScene" uid="uid://c4nm4xqdnhyi2" path="res://Lights/Shed Light/shed_light.glb" id="1_wr8nh"]
+[ext_resource type="Script" uid="uid://ccxwo7fhe22na" path="res://Lights/light_area.gd" id="2_wo02g"]
+[ext_resource type="Script" uid="uid://tisfgax77sax" path="res://Lights/light_flicker.gd" id="3_1xy6f"]
+[ext_resource type="Script" uid="uid://c6gpnhavat1y" path="res://Lights/light_flicker_child.gd" id="4_7jm6q"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_wo02g"]
+radius = 5.0
+
+[node name="Shed Light" type="Node3D"]
+
+[node name="Area3D" type="Area3D" parent="." groups=["interior_lights", "lights"]]
+script = ExtResource("2_wo02g")
+
+[node name="NavigationObstacle3D" type="NavigationObstacle3D" parent="Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.88725, 0)
+radius = 6.0
+height = 0.0
+affect_navigation_mesh = true
+carve_navigation_mesh = true
+use_3d_avoidance = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.41684, 0)
+shape = SubResource("SphereShape3D_wo02g")
+
+[node name="Light" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0.20245, 0)
+light_color = Color(0.778815, 0.887643, 1, 1)
+shadow_enabled = true
+script = ExtResource("3_1xy6f")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Light"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.54219e-09, -0.172545)
+light_color = Color(0.778815, 0.887643, 1, 1)
+light_volumetric_fog_energy = 0.0
+omni_range = 7.0
+script = ExtResource("4_7jm6q")
+
+[node name="shed_light" parent="." instance=ExtResource("1_wr8nh")]
+
+[connection signal="body_entered" from="Area3D" to="Area3D" method="_on_body_entered"]
+[connection signal="body_exited" from="Area3D" to="Area3D" method="_on_body_exited"]

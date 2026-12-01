@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://cae0v6qeoo4wb"]
+
+[ext_resource type="Texture2D" uid="uid://qrsok22xk8o3" path="res://Lights/Floodlight/Metal_14-128x128.png" id="1_q8h1k"]
+
+[resource]
+albedo_texture = ExtResource("1_q8h1k")
+uv1_scale = Vector3(0.075, 0.075, 0.075)
+uv1_triplanar = true
+texture_filter = 0
